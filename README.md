@@ -1,2 +1,44 @@
-# Smart-Fraud-Radar
-AI-driven radar protecting instant money transfers in Jordan by differentiating ATO from Scams to intervene before settlement (JO-FINCERT AI Prototype / Synthetic Data).
+# Smart Fraud Radar
+
+لوحة ويب تجريبية بالعربية والإنجليزية لعرض تدفقات التحويل ومؤشرات مخاطر الاحتيال.
+
+> **تنبيه:** هذا نموذج توضيحي ببيانات ونتائج اصطناعية. لا يتصل ببنك أو كليك، ولا ينفذ تحويلات مالية حقيقية، ولا يجمع بيانات بيومترية حقيقية. لا تستخدمه لاتخاذ قرارات مالية أو تشغيلية.
+
+## ما يتضمنه المشروع
+
+- نظرة عامة تشرح فكرة رصد مخاطر التحويلات.
+- محاكاة تفاعلية لتحويلات وسيناريوهات احتيال.
+- لوحة عمليات لمراجعة الحالات ومعلومات استخباراتية اصطناعية.
+- واجهة عربية باتجاه RTL مع إمكانية التبديل إلى الإنجليزية.
+- تبديل المظهر وبعض أدوات البحث والأثر.
+
+## البنية
+
+- `artifacts/smart-fraud-radar/` — تطبيق الويب المبني باستخدام React وVite.
+- `artifacts/smart-fraud-radar/public/dashboard.html` — واجهة HTML الأصلية، محفوظة كما وردت وتُعرض داخل التطبيق.
+- `artifacts/api-server/` و`lib/` — خدمات وحزم مساحة العمل المشتركة.
+- `scripts/` — فحوص الحفاظ على المصدر والتشغيل والمقارنة.
+- `.migration-backup/` — نسخ المصدر المستخدمة للتحقق من مطابقة الملفات الأصلية.
+
+## التشغيل محلياً
+
+المتطلبات: Node.js 24 وpnpm.
+
+```bash
+pnpm install
+PORT=21333 BASE_PATH=/ pnpm --filter @workspace/smart-fraud-radar run dev
+```
+
+افتح العنوان الذي يعرضه Vite في الطرفية. لبناء نسخة الإنتاج:
+
+```bash
+PORT=21333 BASE_PATH=/ pnpm --filter @workspace/smart-fraud-radar run build
+```
+
+تُنشأ ملفات الموقع في `artifacts/smart-fraud-radar/dist/public/`.
+
+## ملاحظات
+
+- الواجهة ومحاكاة الحوالات لا تمثل تكاملاً مصرفياً حقيقياً.
+- ثبّت الاعتماديات باستخدام `pnpm install`؛ لا ترفع مجلدات `node_modules` أو ملفات البناء إلى GitHub.
+- لا تضع مفاتيح أو كلمات مرور أو ملفات `.env` في المستودع.
